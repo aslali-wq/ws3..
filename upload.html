@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload de fichier PDF</title>
+    <link rel="stylesheet" href="css/uploadStyle.css">
+
+</head>
+<body>
+<div class="card">
+    <h1>Téléverser un CV</h1>
+    <p class="subtitle">Téléversement sécurisé</p>
+
+    <!--
+        IMPORTANT : enctype="multipart/form-data" est OBLIGATOIRE
+        pour permettre l'envoi de fichiers via HTTP POST.
+        Sans cet attribut, $_FILES sera vide côté serveur.
+    -->
+    <form action="upload.php" method="post" enctype="multipart/form-data">
+
+        <!-- Zone cliquable qui déclenche le champ fichier caché -->
+        <div class="file-zone" onclick="document.getElementById('file').click()">
+            <div class="icon">📄</div>
+            <strong>Cliquez pour sélectionner</strong>
+            <p>Format accepté : PDF uniquement — Taille max : 2 Mo</p>
+            <div id="file-name">Aucun fichier sélectionné</div>
+        </div>
+
+        <!--
+            accept=".pdf" filtre l'explorateur de fichiers (côté client uniquement).
+            La vraie validation se fait côté serveur dans upload.php.
+        -->
+        <input type="file" name="file" id="file" accept=".pdf" required
+               onchange="document.getElementById('file-name').textContent = this.files[0]?.name || 'Aucun fichier'">
+
+        <button type="submit">⬆ Téléverser le fichier</button>
+
+        <div class="notice">
+            <strong>Sécurité :</strong> la validation (type MIME, taille, extension)
+            est effectuée côté serveur dans <code>upload.php</code>.
+            Ne jamais se fier uniquement aux validations côté client.
+        </div>
+    </form>
+</div>
+</body>
+</html>
